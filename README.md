@@ -47,6 +47,21 @@ The executable goes to `~/.local/bin/cosmos-applet-systemd`. The desktop entry a
 The desktop entry uses an absolute executable path. Keep `CARGO_TARGET_DIR` the same for both commands if you set it.
 In a development container, use your host-mapped normal user, not root.
 
+The lockfile pins [libcosmic `95236a9`](https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40), including its applet startup socket fix.
+
+Building the binary alone does not register a panel applet. After `just install`, check the installed registration:
+
+```sh
+test -x "$HOME/.local/bin/cosmos-applet-systemd"
+desktop-file-validate "$HOME/.local/share/applications/dev.jp.CosmosAppletSystemd.desktop"
+grep -E '^(Name|Exec|Icon|NoDisplay|X-CosmicApplet)=' "$HOME/.local/share/applications/dev.jp.CosmosAppletSystemd.desktop"
+test -r "$HOME/.local/share/icons/hicolor/scalable/apps/dev.jp.CosmosAppletSystemd.svg"
+```
+
+Expect `Name=Cosmos Systemd`, an absolute `Exec` pointing to the installed binary, `Icon=dev.jp.CosmosAppletSystemd`, `NoDisplay=true`, and `X-CosmicApplet=true`.
+These paths assume the default prefix; adjust them if you override `prefix`.
+If the desktop file is missing here, the user-local registration is absent: run `just install` before investigating rendering. A system-wide installation may have its desktop entry elsewhere.
+
 Open **COSMIC Settings → Desktop → Panel → Configure panel applets**.
 Add **Cosmos Systemd** (`dev.jp.CosmosAppletSystemd`). Remove and add it again after an upgrade.
 Installation does not change the panel layout.
