@@ -47,7 +47,7 @@ The executable goes to `~/.local/bin/cosmos-applet-systemd`. The desktop entry a
 The desktop entry uses an absolute executable path. Keep `CARGO_TARGET_DIR` the same for both commands if you set it.
 In a development container, use your host-mapped normal user, not root.
 
-The lockfile pins [libcosmic `95236a9`](https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40), including its applet startup socket fix.
+The lockfile pins [libcosmic `be7937d`](https://github.com/pop-os/libcosmic/commit/be7937d5c2495d002311709d0e68c3f8f845265a), matching the COSMIC Epoch 1.12.0 applets, panel, and settings release baseline.
 
 Building the binary alone does not register a panel applet. After `just install`, check the installed registration:
 
